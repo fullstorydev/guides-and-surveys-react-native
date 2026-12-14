@@ -21,7 +21,7 @@ Pod::Spec.new do |s|
 
   spm_dependency(s,
     url: "https://github.com/fullstorydev/fullstory-guides-and-surveys-swift-package-ios",
-    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.1.2" },
+    requirement: { kind: "upToNextMinorVersion", minimumVersion: "0.1.7" },
     products: ["FullstoryGuidesAndSurveys"]
   )
 end

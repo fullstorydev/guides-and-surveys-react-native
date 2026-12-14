@@ -1,10 +1,13 @@
 import Foundation
 @_spi(FSIntegration) import FullstoryGuidesAndSurveys
+#if SWIFT_PACKAGE
+// Under Swift Package Manager the Objective-C++ bridge is a separate target.
+// Under CocoaPods it is part of this module, so no import is needed.
+import GuidesAndSurveysBridge
+#endif
 
-/// Plain Swift helper that wraps the native SDK. Not an RN module — the ObjC
-/// class RNGuidesAndSurveys in RNGuidesAndSurveys.mm delegates to this via
-/// the generated GuidesAndSurveys-Swift.h bridging header.
-@objc @MainActor public class RNGuidesAndSurveysImpl: NSObject {
+/// Swift wrapper around the native SDK, used by RNGuidesAndSurveys.mm via RNGuidesAndSurveysImplementing
+@objc @MainActor public class RNGuidesAndSurveysImpl: NSObject, RNGuidesAndSurveysImplementing {
 
   @objc public static let shared = RNGuidesAndSurveysImpl()
   private override init() {}
@@ -15,7 +18,7 @@ import Foundation
   @objc public func initialize(
     orgId: String,
     environment: String,
-    config: NSDictionary?
+    config: [AnyHashable: Any]?
   ) {
     let env = SurveysEnvironment.from(string: environment)
     let language = config?["language"] as? String
@@ -53,6 +56,17 @@ import Foundation
   @objc public func setCurrentScreen(_ screenName: String?) {
     SurveysSDK.shared.setCurrentScreen(screenName)
   }
+}
+
+// MARK: - Factory for the Objective-C++ side
+
+/// Exposes the shared instance to RNGuidesAndSurveys.mm as a plain C function.
+/// Referencing it from the .mm also stops the linker from dropping this file.
+/// The Swift name differs from the C name so it does not clash with the
+/// declaration in RNGuidesAndSurveysBridging.h when both share a module (CocoaPods).
+@_cdecl("RNGuidesAndSurveysSharedImpl")
+public func rnGuidesAndSurveysMakeSharedImpl() -> AnyObject {
+  MainActor.assumeIsolated { RNGuidesAndSurveysImpl.shared }
 }
 
 // MARK: - SurveysEnvironment string parsing

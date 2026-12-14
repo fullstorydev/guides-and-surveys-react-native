@@ -1,5 +1,5 @@
 #import "RNGuidesAndSurveys.h"
-#import "GuidesAndSurveys-Swift.h"
+#import "RNGuidesAndSurveysBridging.h"
 
 @implementation RNGuidesAndSurveys
 
@@ -15,9 +15,9 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            [[RNGuidesAndSurveysImpl shared] initializeWithOrgId:orgId
-                                                     environment:environment
-                                                          config:config];
+            [RNGuidesAndSurveysSharedImpl() initializeWithOrgId:orgId
+                                                    environment:environment
+                                                         config:config];
             resolve(nil);
         } @catch (NSException *exception) {
             reject(@"INIT_ERROR", exception.reason, nil);
@@ -31,7 +31,7 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            [[RNGuidesAndSurveysImpl shared] identifyWithUserId:userId];
+            [RNGuidesAndSurveysSharedImpl() identifyWithUserId:userId];
             resolve(nil);
         } @catch (NSException *exception) {
             reject(@"IDENTIFY_ERROR", exception.reason, nil);
@@ -44,7 +44,7 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            [[RNGuidesAndSurveysImpl shared] anonymize];
+            [RNGuidesAndSurveysSharedImpl() anonymize];
             resolve(nil);
         } @catch (NSException *exception) {
             reject(@"ANONYMIZE_ERROR", exception.reason, nil);
@@ -58,7 +58,7 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            [[RNGuidesAndSurveysImpl shared] showSurveyWithSurveyId:surveyId];
+            [RNGuidesAndSurveysSharedImpl() showSurveyWithSurveyId:surveyId];
             resolve(nil);
         } @catch (NSException *exception) {
             reject(@"SHOW_SURVEY_ERROR", exception.reason, nil);
@@ -71,7 +71,7 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            resolve(@([RNGuidesAndSurveysImpl shared].areSurveysDisabled));
+            resolve(@(RNGuidesAndSurveysSharedImpl().areSurveysDisabled));
         } @catch (NSException *exception) {
             reject(@"GET_SURVEYS_DISABLED_ERROR", exception.reason, nil);
         }
@@ -84,7 +84,7 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            [[RNGuidesAndSurveysImpl shared] setSessionId:sessionId];
+            [RNGuidesAndSurveysSharedImpl() setSessionId:sessionId];
             resolve(nil);
         } @catch (NSException *exception) {
             reject(@"SET_SESSION_ID_ERROR", exception.reason, nil);
@@ -98,7 +98,7 @@ RCT_EXPORT_MODULE()
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         @try {
-            [[RNGuidesAndSurveysImpl shared] setCurrentScreen:screenName];
+            [RNGuidesAndSurveysSharedImpl() setCurrentScreen:screenName];
             resolve(nil);
         } @catch (NSException *exception) {
             reject(@"SET_CURRENT_SCREEN_ERROR", exception.reason, nil);
