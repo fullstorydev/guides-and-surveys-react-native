@@ -29,6 +29,11 @@ DerivedData
 *.xcuserstate
 project.xcworkspace
 
+# Swift Package Manager
+#
+ios/.build
+ios/.swiftpm
+
 # Android/IJ
 #
 .classpath

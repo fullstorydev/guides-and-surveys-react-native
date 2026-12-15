@@ -18,7 +18,8 @@
     "src",
     "ios",
     "android",
-    "GuidesAndSurveys.podspec"
+    "GuidesAndSurveys.podspec",
+    "Package.swift"
   ],
   "workspaces": [
     "example"
@@ -125,5 +126,8 @@
     "android": {
       "javaPackageName": "com.fullstory.guidesandsurveys.rn"
     }
+  },
+  "swiftpmConfig": {
+    "name": "GuidesAndSurveys"
   }
 }
